@@ -47,7 +47,14 @@ export function Footer() {
       <div className="salon-container py-16 md:py-20">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-3">
-            <BrandMark tone="light" />
+            <Link
+              to="/"
+              aria-label="Zoldani Auto Salon home — back to top"
+              onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}
+              className="inline-block"
+            >
+              <BrandMark tone="light" />
+            </Link>
             <p className="mt-4 max-w-[28ch] text-[14px] leading-[1.6] text-[#A7A7A0]">
               Specialist automotive detailing, paint correction, ceramic coatings, and Paint Protection Film in Dunfermline, Scotland.
             </p>

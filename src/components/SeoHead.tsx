@@ -66,6 +66,7 @@ export function SeoHead({title, description, pathname, jsonLd}: SeoHeadProps) {
           addressCountry: 'GB',
         },
         hasMap: SITE_CONFIG.contact.directionsUrl,
+        sameAs: [SITE_CONFIG.socials.instagramUrl, SITE_CONFIG.socials.facebookUrl],
         ...(SITE_CONFIG.contact.phoneVerified ? {telephone: SITE_CONFIG.contact.phoneDisplay} : {}),
       },
       {

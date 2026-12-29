@@ -81,7 +81,12 @@ export function Header() {
       >
         <div className="salon-container flex h-full items-center justify-between gap-6">
           {/* Left: Stacked Zoldani Auto Salon monochrome wordmark */}
-          <Link to="/" aria-label="Zoldani Auto Salon home" className="shrink-0">
+          <Link
+            to="/"
+            aria-label="Zoldani Auto Salon home — back to top"
+            onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}
+            className="shrink-0"
+          >
             <BrandMark tone="light" />
           </Link>
 

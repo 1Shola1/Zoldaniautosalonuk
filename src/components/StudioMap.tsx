@@ -189,6 +189,10 @@ function StudioMapLoader({compact, onResolved}: StudioMapLoaderProps) {
   );
 }
 
+const LIVE_EMBED_URL = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${encodeURIComponent(
+  SITE_CONFIG.contact.addressLine1
+).replace(/%20/g, '+')}!6i16`;
+
 interface StudioMapProps {
   heightClass?: string;
   compact?: boolean;
@@ -217,6 +221,16 @@ export function StudioMap({
     return () => window.removeEventListener('gmp-quota-exceeded', onQuota);
   }, []);
 
+  useEffect(() => {
+    if (status !== 'loading' || !apiKey || quotaBlocked) return;
+    const timer = window.setTimeout(() => {
+      if (!cachedStudioPlace) {
+        setStatus('fallback');
+      }
+    }, 6000);
+    return () => window.clearTimeout(timer);
+  }, [status, apiKey, quotaBlocked]);
+
   const handleResolved = (place: ResolvedStudioPlace | null) => {
     if (place) {
       setResolvedPlace(place);
@@ -226,7 +240,7 @@ export function StudioMap({
     }
   };
 
-  const showLiveMap = Boolean(apiKey) && !quotaBlocked && status !== 'fallback';
+  const showJsMap = Boolean(apiKey) && !quotaBlocked && status !== 'fallback';
   const fallbackBg =
     theme === 'dark'
       ? 'bg-[#181818] text-[#F4F2ED]'
@@ -239,7 +253,7 @@ export function StudioMap({
         theme === 'dark' ? 'border-white/12' : 'border-black/12'
       } ${heightClass} ${className}`}
     >
-      {showLiveMap ? (
+      {showJsMap ? (
         <>
           <div className="h-full w-full">
             <StudioMapLoader compact={compact} onResolved={handleResolved} />
@@ -254,43 +268,17 @@ export function StudioMap({
           )}
         </>
       ) : (
-        <div
-          className={`flex h-full w-full flex-col justify-between ${
-            compact ? 'p-4 text-[12px]' : 'p-6 sm:p-8'
-          } ${fallbackBg}`}
-        >
-          <div className="flex items-start gap-2.5">
-            <MapPin
-              className={`mt-0.5 shrink-0 ${compact ? 'h-4 w-4' : 'h-5 w-5'}`}
-              strokeWidth={1.7}
-            />
-            <div>
-              <p className={`font-semibold ${compact ? 'text-[12px]' : 'text-[15px]'}`}>
-                {SITE_CONFIG.brandName}
-              </p>
-              <p className={`mt-1 leading-[1.45] ${mutedText} ${compact ? 'text-[11px]' : 'text-[14px]'}`}>
-                {SITE_CONFIG.contact.addressLine1}
-              </p>
-            </div>
-          </div>
-
-          <a
-            href={SITE_CONFIG.contact.directionsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex w-fit items-center gap-1.5 rounded-full font-semibold transition-opacity hover:opacity-85 ${
-              theme === 'dark'
-                ? 'bg-[#F4F2ED] text-[#101010]'
-                : 'bg-[#101010] text-[#F4F2ED]'
-            } ${compact ? 'px-3 py-1.5 text-[11px]' : 'px-5 py-2.5 text-[13px]'}`}
-          >
-            Open in Google Maps
-            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.9} />
-          </a>
-        </div>
+        <iframe
+          src={LIVE_EMBED_URL}
+          title={`${SITE_CONFIG.brandName} location on Google Maps`}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+          className="h-full w-full border-0"
+        />
       )}
 
-      {showLiveMap && resolvedPlace && showOpenButton && (
+      {showOpenButton && (showJsMap ? Boolean(resolvedPlace) : true) && (
         <a
           href={SITE_CONFIG.contact.directionsUrl}
           target="_blank"

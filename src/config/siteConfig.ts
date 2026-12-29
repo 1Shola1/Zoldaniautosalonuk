@@ -49,10 +49,10 @@ export const SITE_CONFIG = {
     ],
   },
 
-  // Update with exact studio social profile URLs once confirmed.
+  // Confirmed studio social profile URLs.
   socials: {
-    facebookUrl: 'https://www.facebook.com/',
-    instagramUrl: 'https://www.instagram.com/',
+    facebookUrl: 'https://web.facebook.com/ZoldaniAutoSalon/?_rdc=1&_rdr#',
+    instagramUrl: 'https://www.instagram.com/zoldaniautosalon',
   },
 
   // Partner & insurance credentials shown in the monochrome hero trust strip (editable here).

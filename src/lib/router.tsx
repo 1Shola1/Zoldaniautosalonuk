@@ -63,6 +63,7 @@ export function RouterProvider({children}: {children: React.ReactNode}) {
 
       const dest = parseDestination(to);
       const nextUrl = `${dest.pathname}${dest.hash}`;
+      const isSamePath = dest.pathname === window.location.pathname;
       if (options?.replace) {
         window.history.replaceState(null, '', nextUrl);
       } else if (`${window.location.pathname}${window.location.hash}` !== nextUrl) {
@@ -79,6 +80,8 @@ export function RouterProvider({children}: {children: React.ReactNode}) {
             el.scrollIntoView({behavior: 'smooth', block: 'start'});
           }
         }, 60);
+      } else if (isSamePath) {
+        window.scrollTo({top: 0, behavior: 'smooth'});
       }
     },
     []
